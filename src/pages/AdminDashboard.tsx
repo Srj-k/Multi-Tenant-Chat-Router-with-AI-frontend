@@ -1,6 +1,6 @@
 import DashboardLayout from "../components/layout/DashboardLayout";
 import StatsCard from "../components/admin/StatsCard";
-import ConversationsTable from "../components/admin/ConversationsTable";
+import ConversationsTable from "../components/common/ConversationsTable";
 import TeamTable from "../components/admin/TeamTable";
 
 function AdminDashboard() {
@@ -15,7 +15,7 @@ function AdminDashboard() {
       </div>
 
       {/* Tables */}
-      <ConversationsTable />
+      <ConversationsTable type={"admin"} />
       <TeamTable />
     </DashboardLayout>
   );

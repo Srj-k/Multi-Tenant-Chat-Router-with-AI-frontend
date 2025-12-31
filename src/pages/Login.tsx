@@ -31,7 +31,7 @@ function Login() {
   };
 
   const USERS = [
-    "services@demo.com",
+    "support@demo.com",
     "billing@demo.com",
     "general@demo.com",
     "sales@demo.com",
@@ -39,34 +39,46 @@ function Login() {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-6 rounded-lg shadow-md w-80">
-        <h2 className="text-xl font-semibold text-center mb-4">
-          Chat Router Login
-        </h2>
-
-        <select
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full border rounded-md p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="">Select email</option>
-          {USERS.map((email) => (
-            <option key={email} value={email}>
-              {email}
-            </option>
-          ))}
-        </select>
-
+    <>
+      <header className="px-3 p-2 fixed cursor-pointer">
         <button
-          onClick={handleLogin}
-          disabled={!email || loading}
-          className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 disabled:opacity-50"
+          className=""
+          onClick={() => {
+            navigate("/");
+          }}
         >
-          {loading ? "Logging in..." : "Login"}
+          Home
         </button>
+      </header>
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="bg-white p-6 rounded-lg shadow-md w-80">
+          <h2 className="text-xl font-semibold text-center mb-4">
+            Chat Router Login
+          </h2>
+
+          <select
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full border rounded-md p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">Select email</option>
+            {USERS.map((email) => (
+              <option key={email} value={email}>
+                {email}
+              </option>
+            ))}
+          </select>
+
+          <button
+            onClick={handleLogin}
+            disabled={!email || loading}
+            className="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 "
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

@@ -26,12 +26,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(t);
     setUser(u);
     localStorage.setItem("token", t);
+    localStorage.setItem("user", u.name);
+    localStorage.setItem("businessId", u.businessId);
+    if (u.departmentId) {
+      localStorage.setItem("departmentId", u.departmentId);
+    }
   };
 
   const logout = () => {
     setToken(null);
     setUser(null);
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("businessId");
+    if (localStorage.getItem("departmentId")) {
+      localStorage.removeItem("departmentId");
+    }
   };
 
   return (

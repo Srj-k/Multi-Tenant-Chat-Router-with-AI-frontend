@@ -9,7 +9,6 @@ Provides Admin and Agent dashboards to manage conversations, routing, and real-t
 - Tailwind CSS
 - Axios
 - React Router
-- WebSockets (planned)
 
 ## Features
 
@@ -20,16 +19,19 @@ Provides Admin and Agent dashboards to manage conversations, routing, and real-t
 - Agent chat interface
   - Chat-style message UI
   - Conversation navigation
+  - Status Updation
 - Token-based API integration
 
 ## Routes
 
-| Route              | Description            |
-| ------------------ | ---------------------- |
-| `/login`           | Mock login page        |
-| `/admin/dashboard` | Admin dashboard        |
-| `/agent/dashboard` | Agent dashboard        |
-| `/agent/chat/:id`  | Chat conversation page |
+| Route             | Description                |
+| ----------------- | -------------------------- |
+| `/`               | Mock Message (client side) |
+| `/login`          | Mock login page            |
+| `/admin`          | Admin dashboard            |
+| `/admin/chat/:id` | Chat conversation page     |
+| `/agent`          | Agent dashboard            |
+| `/agent/chat/:id` | Chat conversation page     |
 
 ## Environment Variables
 
@@ -56,6 +58,7 @@ npm run dev
 
 ## Assumptions
 
-- WebSocket integration is planned but not fully implemented
+- Real time is done using refreshed api calls not using socket
 - UI focuses on functionality over design polish
-- Department names are currently displayed using IDs
+- Conversation names are set default to "New Customer message"
+- Only static data on Admin stats (Conversation numbers)

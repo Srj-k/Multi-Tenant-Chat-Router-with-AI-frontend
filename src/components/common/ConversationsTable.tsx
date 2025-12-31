@@ -9,33 +9,42 @@ type Conversation = {
   message: string;
 };
 
-function ConversationsTable() {
+function ConversationsTable({ type }: { type: "agent" | "admin" }) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+  const url =
+    type === "admin" ? "/api/admin/conversations" : "/api/agent/chats";
+
+  const fetchConversations = async () => {
+    try {
+      const res = await api.get(url);
+
+      const formatted = res.data.map((c: any) => ({
+        id: c.id,
+        message: "New customer message",
+        department: c.department,
+        status: c.status.replace("_", " "),
+      }));
+
+      setConversations(formatted);
+    } catch (error) {
+      console.error("Failed to fetch conversations", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchConversations = async () => {
-      try {
-        const res = await api.get("/api/admin/conversations");
-
-        const formatted = res.data.map((c: any) => ({
-          id: c.id,
-          message: "New customer message",
-          department: c.departmentId,
-          status: c.status.replace("_", " "),
-        }));
-
-        setConversations(formatted);
-      } catch (error) {
-        console.error("Failed to fetch conversations", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
+    // initial load
     fetchConversations();
-  }, []);
+
+    // poll every 5 seconds
+    const interval = setInterval(fetchConversations, 5000);
+
+    return () => clearInterval(interval);
+  }, [url]);
 
   if (loading) {
     return (
@@ -55,7 +64,7 @@ function ConversationsTable() {
         <thead className="bg-gray-50">
           <tr>
             <th className="text-left p-3">Message</th>
-            <th className="text-left p-3">Department</th>
+            {type === "admin" && <th className="text-left p-3">Department</th>}
             <th className="text-left p-3">Status</th>
           </tr>
         </thead>
@@ -64,11 +73,11 @@ function ConversationsTable() {
           {conversations.map((c) => (
             <tr
               key={c.id}
-              className="border-t hover:bg-gray-100"
-              onClick={() => navigate(`/agent/chat/${c.id}`)}
+              className="border-t hover:bg-gray-100 cursor-pointer"
+              onClick={() => navigate(`/${type}/chat/${c.id}`)}
             >
               <td className="p-3">{c.message}</td>
-              <td className="p-3">{c.department}</td>
+              {type === "admin" && <td className="p-3">{c.department}</td>}
               <td className="p-3 capitalize">{c.status}</td>
             </tr>
           ))}
